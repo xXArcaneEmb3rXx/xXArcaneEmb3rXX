@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>xXArcaneEmb3rXX</title>
+<meta name="description" content="xXArcaneEmb3rXX — streamer, PS5 gamer, and leader of the AE Industries guild in Elder Scrolls Online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blood: #e01e2b;
+    --ember: #ff4a3d;
+    --bone: #f2e9e4;
+    --ash: #b8a9a3;
+    --panel: rgba(12, 6, 8, 0.82);
+    --edge: rgba(224, 30, 43, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Rajdhani", "Segoe UI", sans-serif;
+    background: #070304;
+    color: var(--bone);
+    line-height: 1.55;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 1.25rem 3rem;
+    background:
+      linear-gradient(180deg, rgba(7,3,4,.55) 0%, rgba(7,3,4,.15) 35%, rgba(7,3,4,.35) 70%, #070304 100%),
+      url("background.jpg") center / cover no-repeat;
+  }
+  .hero .kicker {
+    letter-spacing: .45em;
+    text-transform: uppercase;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--ash);
+  }
+  .hero h1 {
+    font-family: "Cinzel Decorative", serif;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 8vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--blood);
+    text-shadow: 0 0 18px rgba(224,30,43,.65), 0 0 60px rgba(224,30,43,.35), 0 4px 0 #2b0206;
+    margin: .6rem 0 1rem;
+    word-break: break-word;
+  }
+  .hero p.tagline {
+    font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+    font-weight: 500;
+    max-width: 42rem;
+    text-shadow: 0 2px 12px rgba(0,0,0,.9);
+  }
+  .hero .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .9rem;
+    justify-content: center;
+    margin-top: 2.2rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: .8rem 1.9rem;
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .95rem;
+    background: rgba(12,6,8,.75);
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(224,30,43,.35); }
+  .btn.primary { background: var(--blood); border-color: var(--blood); color: #fff; }
+  .btn.primary:hover { background: var(--ember); }
+  .scroll-hint {
+    margin-top: 3.5rem;
+    color: var(--ash);
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    font-size: .75rem;
+  }
+
+  /* ---------- Sections ---------- */
+  section { max-width: 68rem; margin: 0 auto; padding: 4.5rem 1.25rem 1rem; }
+  section h2 {
+    font-family: "Cinzel Decorative", serif;
+    font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+    color: var(--bone);
+    text-align: center;
+  }
+  section h2::after {
+    content: "";
+    display: block;
+    width: 7rem;
+    height: 2px;
+    margin: 1rem auto 0;
+    background: linear-gradient(90deg, transparent, var(--blood), transparent);
+  }
+  section .sub {
+    text-align: center;
+    color: var(--ash);
+    margin: 1rem auto 2.4rem;
+    max-width: 38rem;
+    font-size: 1.05rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.1rem;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 1rem;
+    padding: 1.6rem 1.4rem;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  a.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--edge);
+    box-shadow: 0 12px 34px rgba(0,0,0,.55), 0 0 0 1px rgba(224,30,43,.15);
+  }
+  .card .icon { font-size: 1.9rem; line-height: 1; }
+  .card h3 { font-size: 1.35rem; margin: .7rem 0 .25rem; letter-spacing: .04em; }
+  .card .handle { color: var(--ember); font-weight: 600; }
+  .card p { color: var(--ash); margin-top: .45rem; }
+
+  /* ---------- Guild banner ---------- */
+  .guild {
+    margin-top: 1.1rem;
+    border: 1px solid var(--edge);
+    border-radius: 1rem;
+    padding: 2.4rem 1.6rem;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at center, rgba(224,30,43,.16), transparent 65%),
+      var(--panel);
+  }
+  .guild h3 {
+    font-family: "Cinzel Decorative", serif;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    letter-spacing: .18em;
+  }
+  .guild p { color: var(--ash); max-width: 36rem; margin: .8rem auto 0; font-size: 1.08rem; }
+
+  /* ---------- About ---------- */
+  .about p {
+    max-width: 44rem;
+    margin: 0 auto 1.1rem;
+    font-size: 1.13rem;
+    text-align: center;
+    color: #e6d9d2;
+  }
+  .platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    justify-content: center;
+    margin-top: 1.8rem;
+  }
+  .platforms span {
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 999px;
+    padding: .4rem 1.1rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    background: rgba(255,255,255,.04);
+  }
+
+  footer {
+    text-align: center;
+    padding: 4rem 1.25rem 2.6rem;
+    color: var(--ash);
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    font-size: .8rem;
+  }
+  footer .name { color: var(--blood); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">Streamer &middot; PS5 &middot; Guild Leader</div>
+  <h1>xXArcaneEmb3rXX</h1>
+  <p class="tagline">Dark rooms, red crystals, and long nights in Tamriel, Avalon, and Appalachia. Come hang out while the ember burns.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="https://www.twitch.tv/xxarcaneemb3rxx" target="_blank" rel="noopener">Watch on Twitch</a>
+    <a class="btn" href="#connect">Connect With Me</a>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<section id="connect">
+  <h2>Connect With Me</h2>
+  <p class="sub">Same name almost everywhere — find me, follow me, squad up with me.</p>
+  <div class="grid">
+    <a class="card" href="https://www.twitch.tv/xxarcaneemb3rxx" target="_blank" rel="noopener">
+      <div class="icon">🟣</div>
+      <h3>Twitch</h3>
+      <div class="handle">xXArcaneEmb3rXx</div>
+      <p>Live streams, Zombies runs, and whatever game has its hooks in me this week.</p>
+    </a>
+    <a class="card" href="https://www.instagram.com/johnathan.01" target="_blank" rel="noopener">
+      <div class="icon">📸</div>
+      <h3>Instagram</h3>
+      <div class="handle">@johnathan.01</div>
+      <p>Screenshots, setups, and life outside the gaming chair.</p>
+    </a>
+    <a class="card" href="https://www.snapchat.com/add/Johnathanwit" target="_blank" rel="noopener">
+      <div class="icon">👻</div>
+      <h3>Snapchat</h3>
+      <div class="handle">Johnathanwit</div>
+      <p>Day-to-day snaps — dogs, geckos, and everything in between.</p>
+    </a>
+    <div class="card">
+      <div class="icon">🎧</div>
+      <h3>Discord</h3>
+      <div class="handle">Johnathan.01</div>
+      <p>Add me to coordinate runs, guild nights, and co-op sessions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <h2>What I'm Playing</h2>
+  <p class="sub">The current rotation. If I'm online, it's probably one of these.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🧟</div>
+      <h3>Black Ops 7</h3>
+      <p>Zombies first, always. Camo grinding, calling cards, and Endgame runs.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚔️</div>
+      <h3>Elder Scrolls Online</h3>
+      <p>Home turf. I lead the AE Industries guild — black and white, all business.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛰️</div>
+      <h3>Destiny 2</h3>
+      <p>Weekly resets, Xûr visits, and chasing the next exotic.</p>
+    </div>
+    <div class="card">
+      <div class="icon">☢️</div>
+      <h3>Fallout 76</h3>
+      <p>Appalachia wandering, plan collecting, and Nuka-Cola everything.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛹</div>
+      <h3>skate.</h3>
+      <p>When the shooters rest, the board comes out.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎮</div>
+      <h3>And More</h3>
+      <p>Cyberpunk 2077, No Man's Sky, GTA — the backlog is eternal.</p>
+    </div>
+  </div>
+
+  <div class="guild">
+    <h3>AE INDUSTRIES</h3>
+    <p>My Elder Scrolls Online guild. Black-and-white branding, laid-back people, and a home for anyone who wants to run Tamriel with a crew. Find me in-game as xXArcaneEmb3rXx.</p>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h2>About Me</h2>
+  <p class="sub">The short version.</p>
+  <p>Hey, I'm Austin — online I go by <strong>xXArcaneEmb3rXX</strong>. I'm a streamer and lifelong gamer who collects everything: camos, calling cards, trophies, plans, maps, you name it. If a game has a checklist, I'm finishing the checklist.</p>
+  <p>Off stream I'm usually with my dogs and geckos, working on the next tracker or map, or planning the next guild night. Thanks for stopping by — stay connected.</p>
+  <div class="platforms">
+    <span>PS5</span>
+    <span>Xbox</span>
+    <span>Steam</span>
+    <span>Epic Games</span>
+    <span>Twitch</span>
+  </div>
+  <p style="margin-top:1.2rem; color:var(--ash);">xXArcaneEmb3rXx on every platform</p>
+</section>
+
+<footer>
+  Stay Connected &middot; <span class="name">xXArcaneEmb3rXX</span>
+</footer>
+
+</body>
+</html>
